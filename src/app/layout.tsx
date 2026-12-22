@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import './globals.css'
 
-const siteUrl = 'https://jean-lucas-eletricista.vercel.app'
+const siteUrl = 'https://www.jeanlucaseletricista.com.br'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
