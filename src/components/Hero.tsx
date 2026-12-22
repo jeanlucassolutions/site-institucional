@@ -8,6 +8,8 @@ import {
   Zap,
   MapPin,
   Phone,
+  ArrowUpRight,
+  CheckCircle2,
   AlertCircle,
 } from 'lucide-react'
 import { type MouseEvent } from 'react'
@@ -40,213 +42,245 @@ const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-navy-900 text-white"
+      className="relative isolate overflow-hidden bg-[#070D18] text-white"
     >
-      {/* Fundo */}
-      <div className="absolute inset-0">
-        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-electric-500/10 blur-3xl" />
-        <div className="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
+      {/* Fundo premium */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-40 -top-40 h-[550px] w-[550px] rounded-full bg-blue-600/10 blur-[130px]" />
+        <div className="absolute -left-40 bottom-0 h-[450px] w-[450px] rounded-full bg-electric-500/10 blur-[120px]" />
+
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
+            backgroundSize: '55px 55px',
+          }}
+        />
       </div>
 
-      <div className="container relative mx-auto px-4 pt-28 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="container relative mx-auto px-4 pb-16 pt-28 md:pb-24 md:pt-36 lg:pb-28 lg:pt-40">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 
-          {/* TEXTO */}
+          {/* APRESENTAÇÃO */}
           <div className="relative z-10 max-w-2xl">
 
-            {/* Badge */}
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-electric-500/30 bg-electric-500/10 px-4 py-2 text-sm font-medium text-electric-400">
-              <Zap size={16} />
-              Eletricista residencial em São José dos Campos
+            {/* Identificação */}
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-blue-400/20 bg-blue-500/[0.08] px-4 py-2.5">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-electric-500" />
+              </span>
+
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200 sm:text-sm">
+                Eletricista residencial em São José dos Campos
+              </span>
             </div>
 
-            {/* Título */}
-            <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-              Instalações, Reparos e{' '}
-              <span className="text-electric-500">
-                Manutenção Elétrica Residencial
+            {/* Título principal */}
+            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[58px]">
+              Instalações, reparos e{' '}
+              <span className="bg-gradient-to-r from-electric-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                manutenção elétrica residencial
               </span>
             </h1>
 
             {/* Descrição */}
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-300 md:text-xl">
-              Serviços de elétrica residencial para instalações, reparos e
-              manutenção em toda São José dos Campos - SP.
+            <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+              Precisa de um eletricista em São José dos Campos?
+              Conte com atendimento profissional para instalações,
+              reparos e manutenção elétrica em casas e apartamentos.
             </p>
 
-            {/* Botões principais */}
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            {/* Benefícios */}
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="flex items-center gap-2 text-sm text-slate-300">
+                <CheckCircle2 size={17} className="text-electric-500" />
+                Orçamento antes do serviço
+              </div>
 
-              {/* WhatsApp */}
+              <div className="flex items-center gap-2 text-sm text-slate-300">
+                <CheckCircle2 size={17} className="text-electric-500" />
+                Contato direto com Jean
+              </div>
+            </div>
+
+            {/* Botões */}
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}
                 aria-label="Solicitar orçamento pelo WhatsApp"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-green-500"
+                className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-xl bg-green-600 px-7 py-4 font-bold text-white shadow-[0_12px_35px_rgba(22,163,74,0.20)] transition-all duration-300 hover:-translate-y-1 hover:bg-green-500"
               >
-                <MessageCircle size={20} />
-                Chamar no WhatsApp
+                <MessageCircle size={21} />
+
+                Solicitar orçamento
+
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </a>
 
-              {/* Telefone - Emergência */}
               <a
                 href="tel:+5512982798846"
                 onClick={handlePhoneClick}
                 aria-label="Ligar para Jean Lucas Eletricista"
-                className="inline-flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-red-500 bg-red-600 px-6 py-3 font-bold text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-red-700 sm:min-w-[220px]"
+                className="inline-flex min-h-[58px] items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-500/10"
               >
-                <span className="flex items-center gap-2">
-                  <Phone size={20} />
-                  Ligar agora
-                </span>
-                <span className="flex items-center gap-1 text-xs font-semibold text-red-100">
-                  <AlertCircle size={13} />
-                  Emergência elétrica?
-                </span>
+                <Phone size={20} className="text-electric-500" />
+                Ligar agora
               </a>
-
             </div>
 
-            {/* Indicadores de confiança */}
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {/* Confiança */}
+            <div className="mt-11 grid gap-5 border-t border-white/10 pt-8 sm:grid-cols-2">
 
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-electric-500">
-                  <ShieldCheck size={22} />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10">
+                  <ShieldCheck
+                    size={24}
+                    className="text-electric-500"
+                  />
                 </div>
 
                 <div>
                   <p className="font-semibold text-white">
                     Atendimento profissional
                   </p>
-
-                  <p className="text-sm text-gray-400">
-                    Serviço elétrico residencial
+                  <p className="mt-1 text-sm text-slate-400">
+                    Cuidado em cada serviço
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-electric-500">
-                  <Zap size={22} />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10">
+                  <Zap size={24} className="text-electric-500" />
                 </div>
 
                 <div>
                   <p className="font-semibold text-white">
-                    Orçamento rápido
+                    Soluções residenciais
                   </p>
-
-                  <p className="text-sm text-gray-400">
-                    Fale diretamente com o eletricista
+                  <p className="mt-1 text-sm text-slate-400">
+                    Instalação e manutenção
                   </p>
                 </div>
               </div>
-
             </div>
 
             {/* Localização */}
-            <div className="mt-8 flex items-center gap-3 text-sm text-gray-400">
-              <MapPin
-                size={20}
-                className="shrink-0 text-electric-500"
-              />
-
-              <span>
-                Atendimento em toda São José dos Campos - SP
-              </span>
+            <div className="mt-8 flex items-center gap-2 text-sm text-slate-400">
+              <MapPin size={18} className="shrink-0 text-electric-500" />
+              Atendimento em toda São José dos Campos - SP
             </div>
-
           </div>
 
-          {/* IMAGEM */}
-          <div className="relative z-10">
+          {/* IMAGEM PRINCIPAL */}
+          <div className="relative z-10 mx-auto w-full max-w-[560px]">
 
-            <div className="absolute -inset-4 rounded-3xl bg-electric-500/10 blur-3xl" />
+            {/* Iluminação externa */}
+            <div className="absolute -inset-5 rounded-[35px] bg-gradient-to-br from-blue-500/20 via-electric-500/10 to-transparent blur-2xl" />
 
-            <div className="relative h-[420px] overflow-hidden rounded-3xl border border-white/10 shadow-2xl md:h-[520px] lg:h-[580px]">
+            {/* Moldura */}
+            <div className="relative rounded-[28px] border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.02] p-2 shadow-2xl">
 
-              <Image
-                src="/images/hero-jean-lucas-eletricista.webp"
-                alt="Eletricista residencial realizando manutenção em quadro elétrico"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                style={{
-                  objectPosition: '78% center',
-                }}
-              />
+              <div className="relative h-[430px] overflow-hidden rounded-[21px] sm:h-[520px] lg:h-[590px]">
 
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-900/30 via-transparent to-transparent" />
+                <Image
+                  src="/images/hero-jean-lucas-eletricista.webp"
+                  alt="Eletricista residencial realizando serviço de manutenção elétrica"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  style={{
+                    objectPosition: '78% center',
+                  }}
+                />
 
-              {/* Selo */}
-              <div className="absolute bottom-5 left-5 w-fit max-w-[280px] rounded-xl border border-white/10 bg-navy-900/85 p-3 backdrop-blur-md shadow-lg">
+                {/* Tratamento da imagem */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070D18]/90 via-[#070D18]/10 to-transparent" />
 
-                <div className="flex items-center gap-3">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#070D18]/20 to-transparent" />
 
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-electric-500 text-navy-900">
-                    <ShieldCheck size={21} />
+                {/* Identificação sobre a imagem */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+
+                  <div className="mb-3 flex items-center gap-2">
+                    <span className="h-[2px] w-8 bg-electric-500" />
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
+                      Jean Lucas Eletricista
+                    </span>
                   </div>
 
-                  <div>
-                    <p className="text-sm font-bold text-white">
-                      Segurança em primeiro lugar
-                    </p>
+                  <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                    Cuidado e atenção em cada detalhe.
+                  </h2>
 
-                    <p className="mt-0.5 text-xs text-gray-300">
-                      Serviço elétrico residencial
-                    </p>
-                  </div>
-
+                  <p className="mt-2 text-sm text-slate-300">
+                    Soluções elétricas para sua casa.
+                  </p>
                 </div>
+              </div>
+            </div>
 
+            {/* Selo de segurança */}
+            <div className="absolute -bottom-6 -left-3 flex max-w-[260px] items-center gap-3 rounded-2xl border border-white/10 bg-[#101C30]/95 p-4 shadow-2xl backdrop-blur-xl sm:-left-8 sm:p-5">
+
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-electric-500 text-[#07101E]">
+                <ShieldCheck size={25} />
               </div>
 
+              <div>
+                <p className="text-sm font-bold text-white">
+                  Segurança em primeiro lugar
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Atendimento residencial
+                </p>
+              </div>
+            </div>
+
+            {/* Detalhe decorativo */}
+            <div className="absolute -right-3 -top-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-400/20 bg-[#101C30] shadow-xl sm:-right-5 sm:-top-5">
+              <Zap size={27} className="text-electric-500" />
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* Faixa inferior */}
-      <div className="relative border-t border-white/10 bg-navy-950/60">
-        <div className="container mx-auto grid grid-cols-1 gap-4 px-4 py-5 sm:grid-cols-3">
+      {/* FAIXA INFERIOR */}
+      <div className="relative border-t border-white/[0.08] bg-[#050A13]/80">
+        <div className="container mx-auto grid grid-cols-1 gap-5 px-4 py-6 sm:grid-cols-3">
 
-          <div className="flex items-center justify-center gap-3 text-sm">
-            <ShieldCheck
-              size={20}
-              className="text-electric-500"
-            />
-            <span className="font-medium text-gray-200">
+          <div className="flex items-center justify-center gap-3">
+            <ShieldCheck size={21} className="text-electric-500" />
+            <span className="text-sm font-medium text-slate-300">
               Atendimento profissional
             </span>
           </div>
 
-          <div className="flex items-center justify-center gap-3 text-sm">
-            <Zap
-              size={20}
-              className="text-electric-500"
-            />
-            <span className="font-medium text-gray-200">
-              Soluções elétricas residenciais
+          <div className="flex items-center justify-center gap-3">
+            <Zap size={21} className="text-electric-500" />
+            <span className="text-sm font-medium text-slate-300">
+              Instalações e reparos elétricos
             </span>
           </div>
 
-          <div className="flex items-center justify-center gap-3 text-sm">
-            <MapPin
-              size={20}
-              className="text-electric-500"
-            />
-            <span className="font-medium text-gray-200">
+          <div className="flex items-center justify-center gap-3">
+            <MapPin size={21} className="text-electric-500" />
+            <span className="text-sm font-medium text-slate-300">
               São José dos Campos - SP
             </span>
           </div>
-
         </div>
       </div>
-
     </section>
   )
 }
