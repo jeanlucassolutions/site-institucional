@@ -13,8 +13,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #ffffff;
-  color: #111827;
+  background: #071426;
+  color: #f8fafc;
   min-width: 320px;
   overflow-x: hidden;
 }
@@ -39,7 +39,7 @@ a {
 
 /* Acessibilidade: foco pelo teclado */
 :focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid #facc15;
   outline-offset: 3px;
 }
 
