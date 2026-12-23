@@ -86,17 +86,17 @@ const Problems = () => {
   return (
     <section
       id="problemas"
-      className="py-16 md:py-24 bg-gradient-to-br from-navy-50 to-white"
+      className="py-16 md:py-24 bg-gradient-to-br from-[#071426] to-[#0B1F38]"
     >
       <div className="container mx-auto px-4">
 
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Está com algum problema elétrico em casa?
           </h2>
 
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
             Problemas com tomadas, chuveiro, disjuntores, fiação ou falta de
             energia? Selecione uma opção e solicite seu orçamento pelo WhatsApp.
           </p>
@@ -113,18 +113,18 @@ const Problems = () => {
                 type="button"
                 onClick={() => handleProblemClick(problem.message)}
                 aria-label={`Solicitar atendimento: ${problem.label}`}
-                className="group p-6 bg-white border border-gray-200 rounded-xl hover:shadow-lg hover:border-electric-500 transition-all duration-300 flex flex-col items-center text-center cursor-pointer"
+                className="group p-6 bg-[#102A46] border border-[#1e3a5f] rounded-xl hover:shadow-lg hover:border-[#facc15] transition-all duration-300 flex flex-col items-center text-center cursor-pointer"
               >
                 {/* Icon */}
-                <div className="w-12 h-12 bg-electric-500/10 rounded-lg flex items-center justify-center mb-3 group-hover:bg-electric-500 transition-all duration-300">
+                <div className="w-12 h-12 bg-[#facc15]/10 rounded-lg flex items-center justify-center mb-3 group-hover:bg-[#facc15] transition-all duration-300">
                   <Icon
                     size={24}
-                    className="text-electric-600 group-hover:text-white transition-colors duration-300"
+                    className="text-[#facc15] group-hover:text-[#071426] transition-colors duration-300"
                   />
                 </div>
 
                 {/* Label */}
-                <p className="text-sm font-medium text-navy-800 group-hover:text-electric-600 transition-colors">
+                <p className="text-sm font-medium text-white group-hover:text-[#facc15] transition-colors">
                   {problem.label}
                 </p>
               </button>
@@ -136,7 +136,7 @@ const Problems = () => {
         <div className="text-center">
           <WhatsAppButton variant="cta" />
 
-          <p className="text-sm text-gray-500 mt-4">
+          <p className="text-sm text-slate-400 mt-4">
             Solicite seu orçamento com Jean Lucas Eletricista em São José dos Campos.
           </p>
         </div>
