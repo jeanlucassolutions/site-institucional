@@ -9,7 +9,6 @@ import {
   Star,
   Clock3,
   BadgeCheck,
-  Zap,
   MapPin,
 } from 'lucide-react'
 import { type MouseEvent } from 'react'
@@ -42,39 +41,34 @@ const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative isolate min-h-[720px] overflow-hidden bg-[#06111F] text-white lg:min-h-[790px]"
+      className="relative isolate mx-auto min-h-[680px] max-w-[1600px] overflow-hidden rounded-none bg-[#06111F] text-white sm:rounded-2xl lg:min-h-[760px] lg:rounded-3xl"
     >
-      {/* FOTOGRAFIA REAL EM TODA A CAPA */}
+      {/* FOTOGRAFIA REAL */}
       <div className="absolute inset-0 -z-30">
         <Image
           src="/images/hero-jean-lucas-eletricista.webp"
           alt="Jean Lucas realizando um serviço elétrico residencial"
           fill
           priority
-          sizes="100vw"
-          className="object-cover object-[76%_center] sm:object-[78%_center]"
+          sizes="(max-width: 1600px) 100vw, 1600px"
+          className="object-cover object-[76%_35%] sm:object-[76%_35%] lg:object-[76%_35%]"
         />
       </div>
 
       {/* TRATAMENTO CINEMATOGRÁFICO */}
       <div className="pointer-events-none absolute inset-0 -z-20">
-        {/* Protege a leitura dos textos à esquerda */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#06111F]/95 via-[#06111F]/75 via-55% to-[#06111F]/15" />
 
-        {/* Escurecimento sutil nas bordas */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06111F]/85 via-transparent to-[#06111F]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06111F]/85 via-transparent to-[#06111F]/25" />
 
-        {/* Profundidade no lado direito sem apagar a fotografia */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#06111F]/10 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#06111F]/5 via-transparent to-transparent" />
 
-        {/* Luz azul cinematográfica */}
         <div className="absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-blue-500/15 blur-[130px]" />
 
         <div className="absolute right-0 top-1/4 h-[400px] w-[400px] rounded-full bg-cyan-400/[0.07] blur-[130px]" />
 
-        {/* Textura técnica muito discreta */}
         <div
-          className="absolute inset-0 opacity-[0.045]"
+          className="absolute inset-0 opacity-[0.035]"
           style={{
             backgroundImage:
               'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
@@ -85,9 +79,9 @@ const Hero = () => {
         />
       </div>
 
-      {/* CONTEÚDO */}
-      <div className="container relative mx-auto flex min-h-[720px] items-center px-4 pb-20 pt-32 md:pb-24 md:pt-36 lg:min-h-[790px] lg:pt-32">
-        <div className="relative z-10 w-full max-w-[690px]">
+      {/* CONTEÚDO COM MARGENS */}
+      <div className="relative mx-auto flex min-h-[680px] w-full max-w-[1320px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:min-h-[760px] lg:px-12 lg:pt-28 xl:px-16">
+        <div className="relative z-10 w-full max-w-[650px]">
 
           {/* IDENTIFICAÇÃO */}
           <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-cyan-300/25 bg-[#071A2C]/70 px-4 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.20)] backdrop-blur-md">
@@ -102,7 +96,7 @@ const Hero = () => {
           </div>
 
           {/* TÍTULO */}
-          <h1 className="max-w-[680px] text-[38px] font-black leading-[1.08] tracking-[-0.045em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[64px]">
+          <h1 className="max-w-[650px] text-[36px] font-black leading-[1.08] tracking-[-0.045em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[60px]">
             Eletricista Residencial
             <span className="mt-2 block bg-gradient-to-r from-cyan-300 via-blue-300 to-white bg-clip-text text-transparent drop-shadow-none">
               em São José dos Campos
@@ -157,8 +151,6 @@ const Hero = () => {
 
           {/* BOTÕES */}
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-
-            {/* WHATSAPP */}
             <a
               href={whatsappLink}
               target="_blank"
@@ -177,7 +169,6 @@ const Hero = () => {
               />
             </a>
 
-            {/* TELEFONE */}
             <a
               href="tel:+5512982798846"
               onClick={handlePhoneClick}
