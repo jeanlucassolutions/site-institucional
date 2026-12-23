@@ -1,6 +1,7 @@
 
 'use client'
 
+import { useRef, useState } from 'react'
 import {
   AlertCircle,
   Zap,
@@ -10,11 +11,15 @@ import {
   Box,
   Wrench,
   ArrowUpRight,
+  ArrowLeftRight,
 } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { trackWhatsAppClick } from '../lib/googleAds'
 
 const Problems = () => {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const problemsRef = useRef<HTMLDivElement>(null)
+
   const whatsappNumber =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5512982798846'
 
@@ -84,45 +89,92 @@ const Problems = () => {
     window.open(whatsappLink, '_blank', 'noopener,noreferrer')
   }
 
+  const handleScroll = () => {
+    const container = problemsRef.current
+    if (!container) return
+
+    const cards = Array.from(container.children) as HTMLElement[]
+
+    let closestIndex = 0
+    let closestDistance = Infinity
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.offsetLeft - container.scrollLeft
+      )
+
+      if (distance < closestDistance) {
+        closestDistance = distance
+        closestIndex = index
+      }
+    })
+
+    setActiveIndex(closestIndex)
+  }
+
+  const goToProblem = (index: number) => {
+    const container = problemsRef.current
+    const card = container?.children[index] as HTMLElement | undefined
+
+    if (!container || !card) return
+
+    container.scrollTo({
+      left: card.offsetLeft,
+      behavior: 'smooth',
+    })
+  }
+
   return (
     <section
       id="problemas"
-      className="relative overflow-hidden py-16 md:py-24 bg-[#071426]"
+      className="relative overflow-hidden bg-[#071426] py-10 md:py-20"
     >
       {/* Elementos decorativos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-20 left-0 w-64 h-64 rounded-full bg-[#FACC15]/[0.03] blur-3xl"
+        className="pointer-events-none absolute left-0 top-20 h-64 w-64 rounded-full bg-[#FACC15]/[0.03] blur-3xl"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-0 w-72 h-72 rounded-full bg-[#1E3A5F]/20 blur-3xl"
+        className="pointer-events-none absolute bottom-10 right-0 h-72 w-72 rounded-full bg-[#1E3A5F]/20 blur-3xl"
       />
 
       <div className="container relative z-10 mx-auto px-4">
 
         {/* Cabeçalho */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 mb-5 rounded-full border border-[#1E3A5F] bg-[#102A46]">
-            <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse" />
-            <span className="text-xs font-semibold tracking-widest uppercase text-[#FACC15]">
+        <div className="mb-8 text-center md:mb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#1E3A5F] bg-[#102A46] px-3 py-1.5">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#FACC15]" />
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#FACC15] md:text-xs">
               Atendimento elétrico residencial
             </span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="mb-3 text-2xl font-bold text-white md:text-4xl">
             Está com algum problema elétrico em casa?
           </h2>
 
-          <p className="text-lg text-[#CBD5E1] max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-sm text-[#CBD5E1] md:text-lg">
             Problemas com tomadas, chuveiro, disjuntores, fiação ou falta de
             energia? Selecione uma opção e solicite seu orçamento pelo WhatsApp.
           </p>
         </div>
 
-        {/* Grade interativa */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
+        {/* Carrossel mobile / Grade desktop */}
+        <div
+          ref={problemsRef}
+          onScroll={handleScroll}
+          className="
+            -mx-4 mb-4 flex snap-x snap-mandatory gap-3
+            overflow-x-auto overscroll-x-contain px-4 pb-3
+            [scrollbar-width:none]
+            [&::-webkit-scrollbar]:hidden
+            md:mx-0 md:grid md:grid-cols-3 md:gap-4
+            md:overflow-visible md:px-0 md:pb-0
+            lg:grid-cols-5
+          "
+        >
           {problems.map((problem) => {
             const Icon = problem.icon
 
@@ -133,58 +185,87 @@ const Problems = () => {
                 onClick={() => handleProblemClick(problem.message)}
                 aria-label={`Solicitar atendimento: ${problem.label}`}
                 className="
-                  group relative min-h-[150px] overflow-hidden
-                  p-5 md:p-6
-                  bg-[#102A46]
-                  border border-[#1E3A5F]
-                  rounded-xl
-                  flex flex-col items-center justify-center
-                  text-center cursor-pointer
+                  group relative flex min-h-[145px] w-[42vw]
+                  max-w-[190px] shrink-0 snap-start
+                  flex-col items-center justify-center
+                  overflow-hidden rounded-xl border
+                  border-[#1E3A5F] bg-[#102A46]
+                  p-4 text-center
                   transition-all duration-300 ease-out
-                  hover:-translate-y-1
-                  hover:border-[#FACC15]
+                  hover:-translate-y-1 hover:border-[#FACC15]
                   hover:shadow-[0_8px_30px_rgba(250,204,21,0.10)]
                   focus-visible:outline-none
                   focus-visible:ring-2
                   focus-visible:ring-[#FACC15]
                   focus-visible:ring-offset-2
                   focus-visible:ring-offset-[#071426]
+                  md:min-h-[155px] md:w-auto md:max-w-none md:p-5
                 "
               >
                 {/* Brilho superior */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-0 left-0 w-full h-[2px] bg-[#FACC15] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+                  className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-[#FACC15] transition-transform duration-300 group-hover:scale-x-100"
                 />
 
                 {/* Ícone */}
-                <div className="relative w-12 h-12 bg-[#FACC15]/10 border border-[#FACC15]/20 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:scale-110">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#FACC15]/20 bg-[#FACC15]/10 transition-all duration-300 group-hover:scale-110 group-hover:border-[#FACC15] group-hover:bg-[#FACC15] md:h-12 md:w-12">
                   <Icon
-                    size={23}
+                    size={22}
                     strokeWidth={1.8}
-                    className="text-[#FACC15] group-hover:text-[#071426] transition-colors duration-300"
+                    aria-hidden="true"
+                    className="text-[#FACC15] transition-colors duration-300 group-hover:text-[#071426]"
                   />
                 </div>
 
                 {/* Descrição */}
-                <p className="text-sm font-medium text-white group-hover:text-[#FACC15] transition-colors duration-300">
+                <p className="text-xs font-medium leading-snug text-white transition-colors duration-300 group-hover:text-[#FACC15] md:text-sm">
                   {problem.label}
                 </p>
 
                 {/* Indicador de interação */}
-                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight size={16} className="text-[#FACC15]" />
+                <div className="absolute right-2 top-2 text-[#FACC15] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </div>
               </button>
             )
           })}
         </div>
 
+        {/* Indicadores mobile */}
+        <div className="mb-7 flex flex-col items-center gap-3 md:hidden">
+          <div className="flex items-center gap-1.5">
+            {problems.map((problem, index) => (
+              <button
+                key={problem.label}
+                type="button"
+                onClick={() => goToProblem(index)}
+                aria-label={`Ir para problema ${index + 1}`}
+                aria-current={activeIndex === index ? 'true' : undefined}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeIndex === index
+                    ? 'w-7 bg-[#FACC15]'
+                    : 'w-1.5 bg-[#64748B] hover:bg-[#CBD5E1]'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 text-[10px] font-medium tracking-wide text-[#94A3B8]">
+            <ArrowLeftRight
+              size={14}
+              aria-hidden="true"
+              className="text-[#FACC15]"
+            />
+            DESLIZE PARA VER TODOS OS PROBLEMAS
+          </div>
+        </div>
+
         {/* Chamada para ação */}
         <div className="text-center">
           <WhatsAppButton variant="cta" />
 
-          <p className="text-sm text-[#CBD5E1] mt-4">
+          <p className="mt-3 text-xs text-[#CBD5E1] md:text-sm">
             Solicite seu orçamento com Jean Lucas Eletricista em São José dos Campos.
           </p>
         </div>
