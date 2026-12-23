@@ -9,6 +9,7 @@ import {
   ShieldAlert,
   Box,
   Wrench,
+  ArrowUpRight,
 } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { trackWhatsAppClick } from '../lib/googleAds'
@@ -86,23 +87,41 @@ const Problems = () => {
   return (
     <section
       id="problemas"
-      className="py-16 md:py-24 bg-gradient-to-br from-[#071426] to-[#0B1F38]"
+      className="relative overflow-hidden py-16 md:py-24 bg-[#071426]"
     >
-      <div className="container mx-auto px-4">
+      {/* Elementos decorativos */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-20 left-0 w-64 h-64 rounded-full bg-[#FACC15]/[0.03] blur-3xl"
+      />
 
-        {/* Header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-0 w-72 h-72 rounded-full bg-[#1E3A5F]/20 blur-3xl"
+      />
+
+      <div className="container relative z-10 mx-auto px-4">
+
+        {/* Cabeçalho */}
         <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 mb-5 rounded-full border border-[#1E3A5F] bg-[#102A46]">
+            <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse" />
+            <span className="text-xs font-semibold tracking-widest uppercase text-[#FACC15]">
+              Atendimento elétrico residencial
+            </span>
+          </div>
+
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Está com algum problema elétrico em casa?
           </h2>
 
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="text-lg text-[#CBD5E1] max-w-2xl mx-auto">
             Problemas com tomadas, chuveiro, disjuntores, fiação ou falta de
             energia? Selecione uma opção e solicite seu orçamento pelo WhatsApp.
           </p>
         </div>
 
-        {/* Problems Grid */}
+        {/* Grade interativa */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
           {problems.map((problem) => {
             const Icon = problem.icon
@@ -113,30 +132,59 @@ const Problems = () => {
                 type="button"
                 onClick={() => handleProblemClick(problem.message)}
                 aria-label={`Solicitar atendimento: ${problem.label}`}
-                className="group p-6 bg-[#102A46] border border-[#1e3a5f] rounded-xl hover:shadow-lg hover:border-[#facc15] transition-all duration-300 flex flex-col items-center text-center cursor-pointer"
+                className="
+                  group relative min-h-[150px] overflow-hidden
+                  p-5 md:p-6
+                  bg-[#102A46]
+                  border border-[#1E3A5F]
+                  rounded-xl
+                  flex flex-col items-center justify-center
+                  text-center cursor-pointer
+                  transition-all duration-300 ease-out
+                  hover:-translate-y-1
+                  hover:border-[#FACC15]
+                  hover:shadow-[0_8px_30px_rgba(250,204,21,0.10)]
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#FACC15]
+                  focus-visible:ring-offset-2
+                  focus-visible:ring-offset-[#071426]
+                "
               >
-                {/* Icon */}
-                <div className="w-12 h-12 bg-[#facc15]/10 rounded-lg flex items-center justify-center mb-3 group-hover:bg-[#facc15] transition-all duration-300">
+                {/* Brilho superior */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 w-full h-[2px] bg-[#FACC15] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+                />
+
+                {/* Ícone */}
+                <div className="relative w-12 h-12 bg-[#FACC15]/10 border border-[#FACC15]/20 rounded-xl flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:scale-110">
                   <Icon
-                    size={24}
-                    className="text-[#facc15] group-hover:text-[#071426] transition-colors duration-300"
+                    size={23}
+                    strokeWidth={1.8}
+                    className="text-[#FACC15] group-hover:text-[#071426] transition-colors duration-300"
                   />
                 </div>
 
-                {/* Label */}
-                <p className="text-sm font-medium text-white group-hover:text-[#facc15] transition-colors">
+                {/* Descrição */}
+                <p className="text-sm font-medium text-white group-hover:text-[#FACC15] transition-colors duration-300">
                   {problem.label}
                 </p>
+
+                {/* Indicador de interação */}
+                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={16} className="text-[#FACC15]" />
+                </div>
               </button>
             )
           })}
         </div>
 
-        {/* CTA */}
+        {/* Chamada para ação */}
         <div className="text-center">
           <WhatsAppButton variant="cta" />
 
-          <p className="text-sm text-slate-400 mt-4">
+          <p className="text-sm text-[#CBD5E1] mt-4">
             Solicite seu orçamento com Jean Lucas Eletricista em São José dos Campos.
           </p>
         </div>
