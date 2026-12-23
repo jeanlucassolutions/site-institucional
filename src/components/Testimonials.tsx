@@ -5,9 +5,10 @@ import {
   MapPin,
   ExternalLink,
   Star,
-  MessageSquareQuote,
+  MessageSquare,
   Clock,
 } from 'lucide-react'
+
 import WhatsAppButton from './WhatsAppButton'
 
 const Testimonials = () => {
@@ -91,6 +92,7 @@ const Testimonials = () => {
             em São José dos Campos.
           </p>
 
+          {/* Indicador de avaliações */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
@@ -111,92 +113,34 @@ const Testimonials = () => {
         </div>
 
         {/* Avaliação em destaque */}
-        {reviews.filter((review) => review.featured).map((review) => (
-          <article
-            key={review.name}
-            className="relative overflow-hidden max-w-4xl mx-auto mb-8 p-7 md:p-10 bg-[#102A46] border border-[#FACC15]/50 rounded-2xl shadow-[0_10px_40px_rgba(250,204,21,0.07)]"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent"
-            />
-
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#FACC15]">
-                <MessageSquareQuote size={17} />
-                Depoimento em destaque
-              </span>
-
-              <span className="text-xs text-[#94A3B8]">
-                Avaliação no Google
-              </span>
-            </div>
-
-            <div className="flex gap-1 mb-5">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  size={19}
-                  fill="#FACC15"
-                  stroke="#FACC15"
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-
-            <p className="text-base md:text-lg text-white leading-relaxed mb-7">
-              “{review.text}”
-            </p>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1E3A5F] pt-5">
-              <div>
-                <p className="text-white font-bold">
-                  {review.name}
-                </p>
-
-                <p className="text-xs text-[#94A3B8] mt-1">
-                  {review.date}
-                </p>
-              </div>
-
-              <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#071426] border border-[#1E3A5F]">
-                <Clock size={16} className="text-[#FACC15]" />
-                <span className="text-xs text-[#CBD5E1]">
-                  Tempo de resposta: {review.responseTime}
-                </span>
-              </div>
-            </div>
-          </article>
-        ))}
-
-        {/* Demais avaliações */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {reviews.filter((review) => !review.featured).map((review) => (
+        {reviews
+          .filter((review) => review.featured)
+          .map((review) => (
             <article
               key={review.name}
-              className="
-                group relative overflow-hidden
-                flex flex-col
-                p-6
-                bg-[#102A46]
-                border border-[#1E3A5F]
-                rounded-2xl
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:border-[#FACC15]
-                hover:shadow-[0_10px_30px_rgba(250,204,21,0.08)]
-              "
+              className="relative overflow-hidden max-w-4xl mx-auto mb-8 p-7 md:p-10 bg-[#102A46] border border-[#FACC15]/50 rounded-2xl shadow-[0_10px_40px_rgba(250,204,21,0.07)]"
             >
               <div
                 aria-hidden="true"
-                className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent"
               />
 
-              <div className="flex items-center gap-1 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#FACC15]">
+                  <MessageSquare size={17} aria-hidden="true" />
+                  Depoimento em destaque
+                </span>
+
+                <span className="text-xs text-[#94A3B8]">
+                  Avaliação no Google
+                </span>
+              </div>
+
+              <div className="flex gap-1 mb-5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    size={17}
+                    size={19}
                     fill="#FACC15"
                     stroke="#FACC15"
                     aria-hidden="true"
@@ -204,35 +148,107 @@ const Testimonials = () => {
                 ))}
               </div>
 
-              <div className="flex-1">
-                <MessageSquareQuote
-                  size={23}
-                  className="text-[#FACC15]/70 mb-3"
-                  aria-hidden="true"
-                />
+              <p className="text-base md:text-lg text-white leading-relaxed mb-7">
+                “{review.text}”
+              </p>
 
-                <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                  {review.text || 'Avaliação de 5 estrelas, sem comentário escrito.'}
-                </p>
-              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1E3A5F] pt-5">
+                <div>
+                  <p className="text-white font-bold">
+                    {review.name}
+                  </p>
 
-              <div className="border-t border-[#1E3A5F] mt-6 pt-4">
-                <p className="text-white font-semibold text-sm">
-                  {review.name}
-                </p>
-
-                <div className="flex items-center justify-between gap-2 mt-2">
-                  <span className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#94A3B8] mt-1">
                     {review.date}
-                  </span>
+                  </p>
+                </div>
 
-                  <span className="text-xs text-[#FACC15] font-medium">
-                    Google
+                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#071426] border border-[#1E3A5F]">
+                  <Clock
+                    size={16}
+                    className="text-[#FACC15]"
+                    aria-hidden="true"
+                  />
+
+                  <span className="text-xs text-[#CBD5E1]">
+                    Tempo de resposta: {review.responseTime}
                   </span>
                 </div>
               </div>
             </article>
           ))}
+
+        {/* Demais avaliações */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {reviews
+            .filter((review) => !review.featured)
+            .map((review) => (
+              <article
+                key={review.name}
+                className="
+                  group relative overflow-hidden
+                  flex flex-col
+                  p-6
+                  bg-[#102A46]
+                  border border-[#1E3A5F]
+                  rounded-2xl
+                  transition-all duration-300
+                  hover:-translate-y-1
+                  hover:border-[#FACC15]
+                  hover:shadow-[0_10px_30px_rgba(250,204,21,0.08)]
+                "
+              >
+                {/* Linha luminosa */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
+
+                {/* Estrelas */}
+                <div className="flex items-center gap-1 mb-5">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      size={17}
+                      fill="#FACC15"
+                      stroke="#FACC15"
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+
+                {/* Comentário */}
+                <div className="flex-1">
+                  <MessageSquare
+                    size={23}
+                    className="text-[#FACC15]/70 mb-3"
+                    aria-hidden="true"
+                  />
+
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                    {review.text ||
+                      'Avaliação de 5 estrelas, sem comentário escrito.'}
+                  </p>
+                </div>
+
+                {/* Identificação */}
+                <div className="border-t border-[#1E3A5F] mt-6 pt-4">
+                  <p className="text-white font-semibold text-sm">
+                    {review.name}
+                  </p>
+
+                  <div className="flex items-center justify-between gap-2 mt-2">
+                    <span className="text-xs text-[#94A3B8]">
+                      {review.date}
+                    </span>
+
+                    <span className="text-xs text-[#FACC15] font-medium">
+                      Google
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
         </div>
 
         {/* Link para o Google */}
