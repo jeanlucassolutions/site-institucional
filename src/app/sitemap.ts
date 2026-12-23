@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = 'https://jean-lucas-eletricista.vercel.app'
+const siteUrl = 'https://www.jeanlucaseletricista.com.br'
 
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
