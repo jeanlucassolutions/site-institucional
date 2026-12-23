@@ -73,16 +73,16 @@ const Services = () => {
   ]
 
   return (
-    <section id="servicos" className="py-16 md:py-24 bg-white">
+    <section id="servicos" className="py-16 md:py-24 bg-navy-900">
       <div className="container mx-auto px-4">
 
         {/* Cabeçalho */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Serviços de Elétrica Residencial em São José dos Campos
           </h2>
 
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
             Eletricista residencial para instalações, troca de componentes,
             manutenção e reparos elétricos em toda São José dos Campos - SP.
           </p>
@@ -96,7 +96,7 @@ const Services = () => {
             return (
               <div
                 key={service.image}
-                className="group overflow-hidden bg-white border border-gray-200 rounded-xl hover:shadow-lg transition-all duration-300 hover:border-electric-500"
+                className="group overflow-hidden bg-navy-800 border border-navy-700 rounded-xl hover:shadow-lg transition-all duration-300 hover:border-electric-500"
               >
 
                 {/* Imagem */}
@@ -120,17 +120,17 @@ const Services = () => {
                   <div className="w-10 h-10 bg-electric-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-electric-500 transition-all duration-300">
                     <Icon
                       size={20}
-                      className="text-electric-600 group-hover:text-white transition-colors duration-300"
+                      className="text-electric-400 group-hover:text-white transition-colors duration-300"
                     />
                   </div>
 
                   {/* Título */}
-                  <h3 className="text-lg font-semibold text-navy-800 mb-2">
+                  <h3 className="text-lg font-semibold text-white mb-2">
                     {service.title}
                   </h3>
 
                   {/* Descrição */}
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {service.description}
                   </p>
 
@@ -147,7 +147,7 @@ const Services = () => {
             text="Solicitar orçamento"
           />
 
-          <p className="text-sm text-gray-500 mt-4">
+          <p className="text-sm text-slate-400 mt-4">
             Precisa de um eletricista residencial em São José dos Campos?
           </p>
         </div>
