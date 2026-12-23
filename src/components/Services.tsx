@@ -73,16 +73,19 @@ const Services = () => {
   ]
 
   return (
-    <section id="servicos" className="py-16 md:py-24 bg-navy-900">
+    <section
+      id="servicos"
+      className="py-16 md:py-24 bg-[#071426]"
+    >
       <div className="container mx-auto px-4">
 
         {/* Cabeçalho */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#FFFFFF] mb-4">
             Serviços de Elétrica Residencial em São José dos Campos
           </h2>
 
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="text-lg text-[#CBD5E1] max-w-2xl mx-auto">
             Eletricista residencial para instalações, troca de componentes,
             manutenção e reparos elétricos em toda São José dos Campos - SP.
           </p>
@@ -96,7 +99,7 @@ const Services = () => {
             return (
               <div
                 key={service.image}
-                className="group overflow-hidden bg-navy-800 border border-navy-700 rounded-xl hover:shadow-lg transition-all duration-300 hover:border-electric-500"
+                className="group overflow-hidden bg-[#102A46] border border-[#1E3A5F] rounded-xl hover:shadow-[0_0_25px_rgba(250,204,21,0.10)] transition-all duration-300 hover:border-[#FACC15]"
               >
 
                 {/* Imagem */}
@@ -110,27 +113,27 @@ const Services = () => {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-900/50 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071426]/50 via-transparent to-transparent" />
                 </div>
 
                 {/* Conteúdo */}
                 <div className="p-6">
 
                   {/* Ícone */}
-                  <div className="w-10 h-10 bg-electric-500/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-electric-500 transition-all duration-300">
+                  <div className="w-10 h-10 bg-[#FACC15]/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-[#FACC15] transition-all duration-300">
                     <Icon
                       size={20}
-                      className="text-electric-400 group-hover:text-white transition-colors duration-300"
+                      className="text-[#FACC15] group-hover:text-[#071426] transition-colors duration-300"
                     />
                   </div>
 
                   {/* Título */}
-                  <h3 className="text-lg font-semibold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-[#FFFFFF] mb-2">
                     {service.title}
                   </h3>
 
                   {/* Descrição */}
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
                     {service.description}
                   </p>
 
@@ -147,7 +150,7 @@ const Services = () => {
             text="Solicitar orçamento"
           />
 
-          <p className="text-sm text-slate-400 mt-4">
+          <p className="text-sm text-[#CBD5E1] mt-4">
             Precisa de um eletricista residencial em São José dos Campos?
           </p>
         </div>
