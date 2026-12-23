@@ -1,7 +1,14 @@
 
 'use client'
 
-import { Zap, Clock, CheckCircle, Shield, Wrench } from 'lucide-react'
+import {
+  Zap,
+  Clock,
+  CheckCircle,
+  Shield,
+  Wrench,
+  ArrowUpRight,
+} from 'lucide-react'
 
 const Differentials = () => {
   const differentials = [
@@ -40,57 +47,102 @@ const Differentials = () => {
   return (
     <section
       id="diferenciais"
-      className="py-16 md:py-24 bg-white"
+      className="relative overflow-hidden py-16 md:py-24 bg-[#071426]"
     >
-      <div className="container mx-auto px-4">
+      {/* Elementos decorativos */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 right-0 w-72 h-72 rounded-full bg-[#FACC15]/[0.03] blur-3xl"
+      />
 
-        {/* Header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#1E3A5F]/25 blur-3xl"
+      />
+
+      <div className="container relative z-10 mx-auto px-4">
+
+        {/* Cabeçalho */}
         <div className="text-center mb-16">
-          <span className="inline-block text-sm font-semibold text-electric-600 uppercase tracking-wider mb-3">
-            Por que contratar?
-          </span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 mb-5 rounded-full border border-[#1E3A5F] bg-[#102A46]">
+            <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse" />
 
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">
+            <span className="text-xs font-semibold tracking-widest uppercase text-[#FACC15]">
+              Por que contratar?
+            </span>
+          </div>
+
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             Por que escolher Jean Lucas Eletricista?
           </h2>
 
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-[#CBD5E1] max-w-2xl mx-auto">
             Eletricista residencial em São José dos Campos, com serviços
             de instalação, manutenção e reparos elétricos, orçamento
             transparente e atenção à segurança.
           </p>
         </div>
 
-        {/* Differentials Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+        {/* Cards de diferenciais */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {differentials.map((diff) => {
             const Icon = diff.icon
 
             return (
               <div
                 key={diff.title}
-                className="group p-8 bg-gradient-to-br from-navy-50 to-white border border-gray-200 rounded-xl hover:shadow-lg-light hover:border-electric-500 transition-all duration-300 text-center"
+                className="
+                  group relative overflow-hidden
+                  p-7 md:p-8
+                  bg-[#102A46]
+                  border border-[#1E3A5F]
+                  rounded-2xl
+                  text-center
+                  transition-all duration-300 ease-out
+                  hover:-translate-y-2
+                  hover:border-[#FACC15]
+                  hover:shadow-[0_12px_35px_rgba(250,204,21,0.09)]
+                "
               >
+                {/* Linha luminosa superior */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FACC15] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                />
 
-                {/* Icon */}
-                <div className="w-16 h-16 bg-electric-500/10 rounded-full flex items-center justify-center mx-auto mb-5 group-hover:bg-electric-500 transition-all duration-300">
+                {/* Ícone */}
+                <div className="relative w-16 h-16 bg-[#FACC15]/10 border border-[#FACC15]/20 rounded-2xl flex items-center justify-center mx-auto mb-6 transition-all duration-300 group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:scale-110 group-hover:rotate-3">
                   <Icon
-                    size={32}
+                    size={30}
+                    strokeWidth={1.8}
                     aria-hidden="true"
-                    className="text-electric-600 group-hover:text-white transition-colors duration-300"
+                    className="text-[#FACC15] group-hover:text-[#071426] transition-colors duration-300"
                   />
                 </div>
 
-                {/* Title */}
-                <h3 className="text-lg font-semibold text-navy-800 mb-2">
+                {/* Título */}
+                <h3 className="text-lg font-semibold text-white mb-3 transition-colors duration-300 group-hover:text-[#FACC15]">
                   {diff.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-sm text-gray-600 leading-relaxed">
+                {/* Descrição */}
+                <p className="text-sm text-[#CBD5E1] leading-relaxed">
                   {diff.description}
                 </p>
 
+                {/* Indicador decorativo */}
+                <div className="mt-5 flex justify-center">
+                  <div className="w-8 h-[2px] rounded-full bg-[#FACC15]/40 transition-all duration-300 group-hover:w-16 group-hover:bg-[#FACC15]" />
+                </div>
+
+                {/* Ícone de interação */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ArrowUpRight
+                    size={17}
+                    className="text-[#FACC15]"
+                    aria-hidden="true"
+                  />
+                </div>
               </div>
             )
           })}
