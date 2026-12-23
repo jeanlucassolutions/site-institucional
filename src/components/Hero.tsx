@@ -51,22 +51,26 @@ const Hero = () => {
           fill
           priority
           sizes="(max-width: 1600px) 100vw, 1600px"
-          className="object-cover object-[76%_35%] sm:object-[76%_35%] lg:object-[76%_35%]"
+          className="object-cover object-[70%_35%] brightness-[1.10] contrast-[1.04] saturate-[1.05] lg:object-contain lg:object-right"
         />
       </div>
 
       {/* TRATAMENTO CINEMATOGRÁFICO */}
       <div className="pointer-events-none absolute inset-0 -z-20">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06111F]/95 via-[#06111F]/75 via-55% to-[#06111F]/15" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06111F]/85 via-transparent to-[#06111F]/25" />
+        {/* ESCURECIMENTO CONCENTRADO NO LADO DO TEXTO */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06111F]/95 via-[#06111F]/80 via-55% to-[#06111F]/10 lg:from-[#06111F]/95 lg:via-[#06111F]/75 lg:via-50% lg:to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-l from-[#06111F]/5 via-transparent to-transparent" />
+        {/* PROTEÇÃO SUPERIOR */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06111F]/20 via-transparent to-[#06111F]/35" />
 
+        {/* LUZ AZUL NO LADO ESQUERDO */}
         <div className="absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-blue-500/15 blur-[130px]" />
 
+        {/* ILUMINAÇÃO SUTIL NO LADO DIREITO */}
         <div className="absolute right-0 top-1/4 h-[400px] w-[400px] rounded-full bg-cyan-400/[0.07] blur-[130px]" />
 
+        {/* TEXTURA TECNOLÓGICA */}
         <div
           className="absolute inset-0 opacity-[0.035]"
           style={{
@@ -79,7 +83,7 @@ const Hero = () => {
         />
       </div>
 
-      {/* CONTEÚDO COM MARGENS */}
+      {/* CONTEÚDO COM MARGENS PRESERVADAS */}
       <div className="relative mx-auto flex min-h-[680px] w-full max-w-[1320px] items-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:min-h-[760px] lg:px-12 lg:pt-28 xl:px-16">
         <div className="relative z-10 w-full max-w-[650px]">
 
