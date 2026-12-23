@@ -74,28 +74,37 @@ const FAQ = () => {
   }
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-white">
-      <div className="container mx-auto px-4">
+    <section
+      id="faq"
+      className="relative overflow-hidden py-10 md:py-14 bg-[#071426]"
+    >
+      {/* Brilhos decorativos */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 right-0 w-64 h-64 rounded-full bg-[#1E3A5F]/20 blur-3xl"
+      />
 
-        {/* Cabeçalho */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-electric-600 mb-4">
-            <HelpCircle size={18} aria-hidden="true" />
+      <div className="container relative z-10 mx-auto px-4">
+
+        {/* Cabeçalho compacto */}
+        <div className="text-center max-w-3xl mx-auto mb-7">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#1E3A5F] bg-[#102A46] text-[#FACC15] text-[11px] font-semibold tracking-widest uppercase mb-3">
+            <HelpCircle size={14} aria-hidden="true" />
             Dúvidas frequentes
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-800 mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
             Perguntas Frequentes sobre Serviços de Eletricista
           </h2>
 
-          <p className="text-lg text-gray-600 leading-relaxed">
+          <p className="text-sm md:text-base text-[#CBD5E1] leading-relaxed">
             Tire suas dúvidas sobre instalações, manutenção e reparos
-            elétricos residenciais com atendimento em São José dos Campos.
+            elétricos residenciais em São José dos Campos.
           </p>
         </div>
 
-        {/* FAQ */}
-        <div className="max-w-3xl mx-auto space-y-3">
+        {/* Lista compacta */}
+        <div className="max-w-3xl mx-auto space-y-2">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index
             const answerId = `${faqId}-answer-${index}`
@@ -104,24 +113,38 @@ const FAQ = () => {
             return (
               <div
                 key={faq.question}
-                className="border border-gray-200 rounded-xl overflow-hidden bg-white hover:border-electric-500/50 transition-colors duration-300"
+                className={`
+                  group overflow-hidden rounded-lg
+                  border transition-all duration-300
+                  ${
+                    isOpen
+                      ? 'bg-[#102A46] border-[#FACC15]/60 shadow-[0_4px_18px_rgba(250,204,21,0.05)]'
+                      : 'bg-[#102A46]/70 border-[#1E3A5F] hover:border-[#FACC15]/50'
+                  }
+                `}
               >
                 <button
                   id={questionId}
                   type="button"
                   onClick={() => toggleFAQ(index)}
-                  className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left hover:bg-gray-50 transition-colors"
+                  className="w-full flex items-center justify-between gap-3 px-4 py-3 md:px-5 md:py-3.5 text-left"
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                 >
-                  <span className="font-semibold text-navy-800 leading-relaxed">
+                  <span
+                    className={`text-[13px] md:text-sm font-semibold leading-snug transition-colors ${
+                      isOpen
+                        ? 'text-[#FACC15]'
+                        : 'text-white group-hover:text-[#FACC15]'
+                    }`}
+                  >
                     {faq.question}
                   </span>
 
                   <ChevronDown
-                    size={20}
+                    size={17}
                     aria-hidden="true"
-                    className={`flex-shrink-0 text-electric-600 transition-transform duration-300 ${
+                    className={`flex-shrink-0 text-[#FACC15] transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -132,10 +155,10 @@ const FAQ = () => {
                     id={answerId}
                     role="region"
                     aria-labelledby={questionId}
-                    className="px-5 md:px-6 pb-6"
+                    className="px-4 md:px-5 pb-3.5"
                   >
-                    <div className="border-t border-gray-100 pt-4">
-                      <p className="text-gray-600 leading-relaxed">
+                    <div className="border-t border-[#1E3A5F] pt-3">
+                      <p className="text-[13px] text-[#CBD5E1] leading-relaxed">
                         {faq.answer}
                       </p>
                     </div>
@@ -146,10 +169,10 @@ const FAQ = () => {
           })}
         </div>
 
-        {/* CTA */}
-        <div className="text-center mt-12">
-          <p className="text-sm text-gray-500 mb-4">
-            Não encontrou a resposta que procura?
+        {/* CTA compacto */}
+        <div className="text-center mt-7">
+          <p className="text-xs text-[#CBD5E1] mb-3">
+            Ainda tem dúvidas? Entre em contato.
           </p>
 
           <WhatsAppButton
