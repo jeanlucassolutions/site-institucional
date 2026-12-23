@@ -42,17 +42,26 @@ const Header = () => {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#D6A83C]/20 bg-[#030B16]/95 text-white shadow-[0_8px_35px_rgba(0,0,0,0.35)] backdrop-blur-xl">
-      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12">
-        <div className="flex h-20 items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 overflow-visible border-b border-[#D6A83C]/20 bg-[#030B16]/95 text-white shadow-[0_8px_35px_rgba(0,0,0,0.35)] backdrop-blur-xl">
 
-          {/* LOGO E IDENTIDADE DA MARCA */}
+      {/* LINHA TECNOLÓGICA SUPERIOR */}
+      <div className="absolute left-0 top-0 h-[2px] w-full overflow-hidden">
+        <div className="h-full w-1/3 animate-[shimmer_5s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-[#35C9FF] to-transparent shadow-[0_0_12px_#35C9FF]" />
+      </div>
+
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8 lg:px-12">
+
+        <div className="flex h-20 items-center justify-between gap-4">
+
+          {/* LOGO E IDENTIDADE */}
           <a
             href="#inicio"
-            className="group flex shrink-0 items-center gap-3"
+            className="group relative flex shrink-0 items-center gap-3"
             onClick={closeMenu}
             aria-label="Jean Lucas Eletricista - Página inicial"
           >
+            <div className="pointer-events-none absolute -inset-3 rounded-xl bg-[#168BFF]/0 blur-xl transition-all duration-500 group-hover:bg-[#168BFF]/15" />
+
             <div className="relative flex h-14 w-[76px] items-center justify-center">
               <Image
                 src="/images/logo-jean-lucas-eletricista.webp"
@@ -60,12 +69,12 @@ const Header = () => {
                 width={180}
                 height={60}
                 priority
-                className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="relative z-10 h-14 w-auto object-contain transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(53,201,255,0.55)]"
               />
             </div>
 
-            <div className="flex flex-col justify-center leading-none">
-              <span className="text-[17px] font-black tracking-[0.08em] text-white sm:text-lg">
+            <div className="relative flex flex-col justify-center leading-none">
+              <span className="text-[17px] font-black tracking-[0.08em] text-white transition-colors duration-300 group-hover:text-[#72D8FF] sm:text-lg">
                 JEAN LUCAS
               </span>
 
@@ -73,13 +82,13 @@ const Header = () => {
                 ELETRICISTA
               </span>
 
-              <span className="mt-1.5 h-[2px] w-12 rounded-full bg-gradient-to-r from-[#E4B84D] to-transparent transition-all duration-300 group-hover:w-full" />
+              <span className="mt-1.5 h-[2px] w-12 rounded-full bg-gradient-to-r from-[#35C9FF] via-[#E4B84D] to-transparent transition-all duration-500 group-hover:w-full group-hover:shadow-[0_0_10px_rgba(53,201,255,0.8)]" />
             </div>
           </a>
 
           {/* MENU DESKTOP */}
           <nav
-            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center gap-4 lg:flex xl:gap-6"
             aria-label="Navegação principal"
           >
             {navItems.map((item) => (
@@ -87,34 +96,47 @@ const Header = () => {
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="relative py-2 text-sm font-semibold text-slate-300 transition-colors duration-300 hover:text-[#F0C65A] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#D6A83C] after:transition-all after:duration-300 hover:after:w-full"
+                className="group relative py-3 text-sm font-semibold text-slate-300 transition-all duration-300 hover:text-[#72D8FF] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-gradient-to-r after:from-[#35C9FF] after:to-[#E4B84D] after:shadow-[0_0_8px_rgba(53,201,255,0.7)] after:transition-all after:duration-300 hover:after:w-full"
               >
                 {item.label}
               </a>
             ))}
 
-            {/* LIGAR AGORA */}
+            {/* TELEFONE */}
             <a
               href="tel:+5512982798846"
               onClick={handlePhoneClick}
-              className="flex items-center gap-2 rounded-lg border border-[#D6A83C]/70 bg-[#0B1B2C] px-4 py-2.5 font-bold text-[#F0C65A] shadow-[0_0_18px_rgba(214,168,60,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F0C65A] hover:bg-[#14283B] hover:shadow-[0_0_20px_rgba(214,168,60,0.15)]"
+              className="group relative flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-3 text-[#F0C65A] transition-all duration-300 hover:bg-[#168BFF]/10 hover:text-[#72D8FF]"
               aria-label="Ligar para Jean Lucas Eletricista"
             >
-              <Phone size={17} />
-              <span className="text-sm">Ligar agora</span>
+              <Phone
+                size={17}
+                className="transition-all duration-300 group-hover:rotate-12 group-hover:drop-shadow-[0_0_7px_rgba(53,201,255,0.9)]"
+              />
+              <span className="text-sm font-bold tracking-wide">
+                (12) 98279-8846
+              </span>
             </a>
 
-            {/* ORÇAMENTO */}
+            {/* WHATSAPP */}
             <a
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppClick}
-              className="flex items-center gap-2 rounded-lg border border-[#F2CC69] bg-gradient-to-b from-[#F0C65A] to-[#C99528] px-5 py-2.5 font-extrabold text-[#07111E] shadow-[0_5px_20px_rgba(214,168,60,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#FFDA78] hover:to-[#E0AD3D] hover:shadow-[0_8px_25px_rgba(214,168,60,0.28)]"
-              aria-label="Solicitar orçamento pelo WhatsApp"
+              className="group relative flex items-center gap-2 overflow-hidden rounded-lg border border-[#F2CC69] bg-gradient-to-b from-[#F0C65A] to-[#C99528] px-5 py-3 font-extrabold text-[#07111E] shadow-[0_5px_20px_rgba(214,168,60,0.18)] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-[#FFE39A] hover:from-[#FFDA78] hover:to-[#E0AD3D] hover:shadow-[0_0_25px_rgba(240,198,90,0.4)]"
+              aria-label="Entrar em contato pelo WhatsApp"
             >
-              <MessageCircle size={18} />
-              <span className="text-sm">Orçamento</span>
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+
+              <MessageCircle
+                size={18}
+                className="relative z-10 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+              />
+
+              <span className="relative z-10 text-sm">
+                WhatsApp
+              </span>
             </a>
           </nav>
 
@@ -122,7 +144,7 @@ const Header = () => {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-lg border border-[#D6A83C]/30 bg-[#0B1B2C] p-2.5 text-[#F0C65A] transition-all hover:border-[#D6A83C] hover:bg-[#14283B] lg:hidden"
+            className="relative rounded-lg border border-[#D6A83C]/40 bg-[#0B1B2C] p-2.5 text-[#F0C65A] shadow-[0_0_15px_rgba(53,201,255,0.05)] transition-all duration-300 hover:border-[#35C9FF] hover:bg-[#14283B] hover:text-[#72D8FF] hover:shadow-[0_0_18px_rgba(53,201,255,0.2)] lg:hidden"
             aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -145,34 +167,37 @@ const Header = () => {
                   key={item.label}
                   href={item.href}
                   onClick={closeMenu}
-                  className="rounded-lg border-l-2 border-transparent px-4 py-3 font-semibold text-slate-200 transition-all hover:border-[#D6A83C] hover:bg-[#102238] hover:text-[#F0C65A]"
+                  className="rounded-lg border-l-2 border-transparent px-4 py-3 font-semibold text-slate-200 transition-all duration-300 hover:border-[#35C9FF] hover:bg-[#102238] hover:text-[#72D8FF] hover:pl-6"
                 >
                   {item.label}
                 </a>
               ))}
 
-              {/* LIGAR AGORA - MOBILE */}
+              {/* TELEFONE MOBILE */}
               <a
                 href="tel:+5512982798846"
                 onClick={handlePhoneClick}
-                className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-[#D6A83C]/70 bg-[#0B1B2C] px-5 py-3.5 font-bold text-[#F0C65A] transition-all hover:bg-[#14283B]"
+                className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-[#D6A83C]/50 bg-[#0B1B2C] px-5 py-3.5 font-bold text-[#F0C65A] transition-all duration-300 hover:border-[#35C9FF] hover:bg-[#14283B] hover:text-[#72D8FF]"
                 aria-label="Ligar para Jean Lucas Eletricista"
               >
-                <Phone size={20} />
-                Ligar agora
+                <Phone size={19} />
+                (12) 98279-8846
               </a>
 
-              {/* WHATSAPP - MOBILE */}
+              {/* WHATSAPP MOBILE */}
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsAppClick}
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-[#F2CC69] bg-gradient-to-b from-[#F0C65A] to-[#C99528] px-5 py-3.5 text-center font-extrabold text-[#07111E] transition-all hover:from-[#FFDA78] hover:to-[#E0AD3D]"
-                aria-label="Solicitar orçamento pelo WhatsApp"
+                className="group relative mt-2 flex items-center justify-center gap-2 overflow-hidden rounded-lg border border-[#F2CC69] bg-gradient-to-b from-[#F0C65A] to-[#C99528] px-5 py-3.5 text-center font-extrabold text-[#07111E] transition-all duration-300 hover:from-[#FFDA78] hover:to-[#E0AD3D] hover:shadow-[0_0_20px_rgba(240,198,90,0.3)]"
+                aria-label="Entrar em contato pelo WhatsApp"
               >
-                <MessageCircle size={20} />
-                Solicitar orçamento
+                <MessageCircle
+                  size={20}
+                  className="transition-transform duration-300 group-hover:rotate-12"
+                />
+                WhatsApp
               </a>
 
             </div>
@@ -181,7 +206,7 @@ const Header = () => {
       </div>
 
       {/* ACABAMENTO INFERIOR */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D6A83C]/50 to-transparent" />
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#35C9FF]/30 to-[#D6A83C]/40" />
     </header>
   )
 }
