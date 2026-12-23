@@ -1,8 +1,8 @@
 
 'use client'
 
-import { ChevronDown, HelpCircle } from 'lucide-react'
-import { useId, useState } from 'react'
+import { ChevronDown, HelpCircle, ArrowLeftRight } from 'lucide-react'
+import { useId, useRef, useState } from 'react'
 import WhatsAppButton from './WhatsAppButton'
 
 const FAQ = () => {
@@ -65,7 +65,10 @@ const FAQ = () => {
   ]
 
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
   const faqId = useId()
+  const carouselRef = useRef<HTMLDivElement>(null)
 
   const toggleFAQ = (index: number) => {
     setOpenIndex((currentIndex) =>
@@ -73,105 +76,202 @@ const FAQ = () => {
     )
   }
 
+  const handleScroll = () => {
+    const container = carouselRef.current
+    if (!container) return
+
+    const cards = Array.from(container.children) as HTMLElement[]
+
+    let closestIndex = 0
+    let closestDistance = Infinity
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.offsetLeft - container.scrollLeft)
+
+      if (distance < closestDistance) {
+        closestDistance = distance
+        closestIndex = index
+      }
+    })
+
+    setActiveIndex(closestIndex)
+  }
+
+  const goToFAQ = (index: number) => {
+    const container = carouselRef.current
+    if (!container) return
+
+    const card = container.children[index] as HTMLElement
+    if (!card) return
+
+    container.scrollTo({
+      left: card.offsetLeft,
+      behavior: 'smooth',
+    })
+
+    setActiveIndex(index)
+  }
+
+  const FAQItem = ({
+    faq,
+    index,
+  }: {
+    faq: (typeof faqs)[number]
+    index: number
+  }) => {
+    const isOpen = openIndex === index
+    const answerId = `${faqId}-answer-${index}`
+    const questionId = `${faqId}-question-${index}`
+
+    return (
+      <div
+        className={`
+          group overflow-hidden rounded-xl
+          border transition-all duration-300
+          ${
+            isOpen
+              ? 'bg-[#102A46] border-[#FACC15]/60 shadow-[0_4px_18px_rgba(250,204,21,0.05)]'
+              : 'bg-[#102A46]/70 border-[#1E3A5F] hover:border-[#FACC15]/50'
+          }
+        `}
+      >
+        <button
+          id={questionId}
+          type="button"
+          onClick={() => toggleFAQ(index)}
+          className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left md:px-5"
+          aria-expanded={isOpen}
+          aria-controls={answerId}
+        >
+          <span
+            className={`text-[13px] font-semibold leading-snug transition-colors md:text-sm ${
+              isOpen
+                ? 'text-[#FACC15]'
+                : 'text-white group-hover:text-[#FACC15]'
+            }`}
+          >
+            {faq.question}
+          </span>
+
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={`flex-shrink-0 text-[#FACC15] transition-transform duration-300 ${
+              isOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        <div
+          id={answerId}
+          role="region"
+          aria-labelledby={questionId}
+          hidden={!isOpen}
+          className="px-4 pb-4 md:px-5"
+        >
+          <div className="border-t border-[#1E3A5F] pt-3">
+            <p className="text-[13px] leading-relaxed text-[#CBD5E1]">
+              {faq.answer}
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <section
       id="faq"
-      className="relative overflow-hidden py-10 md:py-14 bg-[#071426]"
+      className="relative overflow-hidden bg-[#071426] py-10 md:py-14"
     >
-      {/* Brilhos decorativos */}
+      {/* Brilho decorativo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-0 w-64 h-64 rounded-full bg-[#1E3A5F]/20 blur-3xl"
+        className="pointer-events-none absolute right-0 top-10 h-64 w-64 rounded-full bg-[#1E3A5F]/20 blur-3xl"
       />
 
       <div className="container relative z-10 mx-auto px-4">
 
-        {/* Cabeçalho compacto */}
-        <div className="text-center max-w-3xl mx-auto mb-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#1E3A5F] bg-[#102A46] text-[#FACC15] text-[11px] font-semibold tracking-widest uppercase mb-3">
+        {/* Cabeçalho */}
+        <div className="mx-auto mb-7 max-w-3xl text-center md:mb-9">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1E3A5F] bg-[#102A46] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
             <HelpCircle size={14} aria-hidden="true" />
             Dúvidas frequentes
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+          <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">
             Perguntas Frequentes sobre Serviços de Eletricista
           </h2>
 
-          <p className="text-sm md:text-base text-[#CBD5E1] leading-relaxed">
+          <p className="text-sm leading-relaxed text-[#CBD5E1] md:text-base">
             Tire suas dúvidas sobre instalações, manutenção e reparos
             elétricos residenciais em São José dos Campos.
           </p>
         </div>
 
-        {/* Lista compacta */}
-        <div className="max-w-3xl mx-auto space-y-2">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index
-            const answerId = `${faqId}-answer-${index}`
-            const questionId = `${faqId}-question-${index}`
-
-            return (
+        {/* CARROSSEL MOBILE */}
+        <div className="md:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={handleScroll}
+            className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {faqs.map((faq, index) => (
               <div
                 key={faq.question}
-                className={`
-                  group overflow-hidden rounded-lg
-                  border transition-all duration-300
-                  ${
-                    isOpen
-                      ? 'bg-[#102A46] border-[#FACC15]/60 shadow-[0_4px_18px_rgba(250,204,21,0.05)]'
-                      : 'bg-[#102A46]/70 border-[#1E3A5F] hover:border-[#FACC15]/50'
-                  }
-                `}
+                className="w-[84vw] max-w-[350px] shrink-0 snap-center"
               >
-                <button
-                  id={questionId}
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex items-center justify-between gap-3 px-4 py-3 md:px-5 md:py-3.5 text-left"
-                  aria-expanded={isOpen}
-                  aria-controls={answerId}
-                >
-                  <span
-                    className={`text-[13px] md:text-sm font-semibold leading-snug transition-colors ${
-                      isOpen
-                        ? 'text-[#FACC15]'
-                        : 'text-white group-hover:text-[#FACC15]'
-                    }`}
-                  >
-                    {faq.question}
-                  </span>
+                <div className="flex min-h-[190px] flex-col justify-between rounded-xl border border-[#1E3A5F] bg-[#102A46]/70 p-4 transition-all duration-300">
+                  <div>
+                    <span className="mb-3 inline-flex rounded-md border border-[#1E3A5F] bg-[#071426] px-2 py-1 text-[10px] font-bold tracking-wider text-[#FACC15]">
+                      PERGUNTA {String(index + 1).padStart(2, '0')}
+                    </span>
 
-                  <ChevronDown
-                    size={17}
-                    aria-hidden="true"
-                    className={`flex-shrink-0 text-[#FACC15] transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div
-                    id={answerId}
-                    role="region"
-                    aria-labelledby={questionId}
-                    className="px-4 md:px-5 pb-3.5"
-                  >
-                    <div className="border-t border-[#1E3A5F] pt-3">
-                      <p className="text-[13px] text-[#CBD5E1] leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
+                    <FAQItem faq={faq} index={index} />
                   </div>
-                )}
+
+                  <p className="mt-3 text-[10px] text-[#94A3B8]">
+                    Toque na pergunta para ver a resposta.
+                  </p>
+                </div>
               </div>
-            )
-          })}
+            ))}
+          </div>
+
+          {/* Indicadores */}
+          <div className="mt-2 flex items-center justify-center gap-2">
+            {faqs.map((faq, index) => (
+              <button
+                key={faq.question}
+                type="button"
+                onClick={() => goToFAQ(index)}
+                aria-label={`Ver pergunta ${index + 1}`}
+                aria-current={activeIndex === index ? 'true' : undefined}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  activeIndex === index
+                    ? 'w-7 bg-[#FACC15]'
+                    : 'w-2 bg-[#1E3A5F] hover:bg-[#64748B]'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold tracking-widest text-[#94A3B8]">
+            <ArrowLeftRight size={14} className="text-[#FACC15]" />
+            DESLIZE PARA VER TODAS AS PERGUNTAS
+          </div>
         </div>
 
-        {/* CTA compacto */}
-        <div className="text-center mt-7">
-          <p className="text-xs text-[#CBD5E1] mb-3">
+        {/* DESKTOP: LISTA ORIGINAL */}
+        <div className="mx-auto hidden max-w-3xl space-y-2 md:block">
+          {faqs.map((faq, index) => (
+            <FAQItem key={faq.question} faq={faq} index={index} />
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-7 text-center md:mt-9">
+          <p className="mb-3 text-xs text-[#CBD5E1]">
             Ainda tem dúvidas? Entre em contato.
           </p>
 
