@@ -1,80 +1,69 @@
 
 'use client'
 
-import { ChevronDown, HelpCircle, ArrowLeftRight } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+
+import {
+  MapPin,
+  ExternalLink,
+  Star,
+  MessageSquare,
+  Clock,
+  ArrowLeftRight,
+} from 'lucide-react'
+
 import WhatsAppButton from './WhatsAppButton'
 
-const FAQ = () => {
-  const faqs = [
+const Testimonials = () => {
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const reviews = [
     {
-      question: 'Quais serviços de elétrica residencial você realiza em São José dos Campos?',
-      answer:
-        'A Jean Lucas Eletricista realiza instalações, manutenção e reparos elétricos residenciais em São José dos Campos - SP. Entre os serviços estão instalação de tomadas, interruptores, chuveiros elétricos, luminárias, ventiladores de teto, disjuntores, manutenção de quadros elétricos e reparos na fiação.',
+      name: 'Ana Carolina Zanin Garcia (Carol Zanin)',
+      text: 'O Jean nos atendeu muito bem! Necessitamos de eletricista no meio do feriado e ele foi super prestativo e atencioso, saiu para comprar os conectores que necessitava e voltou para finalizar o trabalho de forma mais rápida e segura. Por fim ainda ficou preocupado com a limpeza e organização do local onde efetuou o trabalho. Recomendo e caso precise no futuro já tenho o contato salvo e certeza acionarei ele novamente.',
+      date: 'Há 8 semanas',
+      responseTime: '0–1 hora',
+      featured: true,
     },
     {
-      question: 'Quanto custa um serviço de eletricista em São José dos Campos?',
-      answer:
-        'O valor depende do tipo de serviço, das condições da instalação elétrica e da complexidade do trabalho. Entre em contato pelo WhatsApp, explique o que precisa e solicite um orçamento antes de iniciar o serviço.',
+      name: 'José Campos',
+      text: 'Ótimo preço. Organizado e atencioso.',
+      date: 'Há 1 semana',
     },
     {
-      question: 'Como solicitar um orçamento de eletricista residencial?',
-      answer:
-        'Você pode solicitar seu orçamento diretamente pelo WhatsApp. Envie uma mensagem explicando o problema elétrico ou o serviço que deseja realizar. Se possível, envie fotos ou vídeos para facilitar a avaliação inicial.',
+      name: 'Karen Adrielly',
+      text: null,
+      date: 'Há 6 semanas',
     },
     {
-      question: 'Vocês fazem instalação de chuveiro elétrico?',
-      answer:
-        'Sim. Realizamos instalação e substituição de chuveiros elétricos residenciais. O serviço pode incluir a verificação da fiação, das conexões, do disjuntor e dos demais componentes necessários para uma instalação adequada.',
+      name: 'Anderson Felipe',
+      text: 'Muito bom profissional educado, atencioso, organizado com certeza vou indicar o serviço dele.',
+      date: 'Há 6 semanas',
     },
     {
-      question: 'Por que o disjuntor fica desarmando?',
-      answer:
-        'Um disjuntor pode desarmar por diferentes motivos, como sobrecarga no circuito, curto-circuito, problemas na fiação ou falha em algum equipamento. É importante identificar a causa do problema antes de tentar religar o disjuntor repetidamente.',
+      name: 'Rachel Costa',
+      text: 'Me atendeu no mesmo dia, foi super cordial e executou um bom trabalho. Recomendo.',
+      date: 'Há 7 semanas',
     },
     {
-      question: 'Quando é necessário trocar ou fazer manutenção no quadro elétrico?',
-      answer:
-        'A necessidade de manutenção, substituição ou adequação do quadro elétrico depende das condições da instalação, do estado dos componentes e da distribuição dos circuitos. Uma avaliação pode identificar quais serviços são necessários.',
+      name: 'Zombie',
+      text: 'Serviço rápido, com preço justo e excelente qualidade.',
+      date: 'Há 8 semanas',
     },
     {
-      question: 'Vocês fazem instalação de tomadas e interruptores?',
-      answer:
-        'Sim. Realizamos instalação e substituição de tomadas, interruptores e pontos de luz em residências. Também atendemos problemas como tomadas aquecendo, mau contato, faíscas e componentes danificados.',
+      name: 'Vitoria Santos',
+      text: 'Recomendo muito muito gentil fez o trabalho muito bom recomendo muito.',
+      date: 'Há 8 semanas',
     },
     {
-      question: 'Vocês fazem manutenção e reparos elétricos residenciais?',
-      answer:
-        'Sim. Realizamos manutenção e reparos em instalações elétricas residenciais em São José dos Campos, incluindo problemas em tomadas, interruptores, iluminação, fiação, disjuntores e quadros elétricos.',
-    },
-    {
-      question: 'Vocês instalam ventiladores de teto?',
-      answer:
-        'Sim. Realizamos instalação de ventiladores de teto em residências, verificando as condições do ponto elétrico e as conexões necessárias para a instalação.',
-    },
-    {
-      question: 'Quais regiões vocês atendem em São José dos Campos?',
-      answer:
-        'A Jean Lucas Eletricista atende serviços de elétrica residencial em toda São José dos Campos - SP. Entre em contato pelo WhatsApp para informar seu endereço e consultar a disponibilidade do atendimento.',
-    },
-    {
-      question: 'O serviço de elétrica residencial possui garantia?',
-      answer:
-        'Sim. A Jean Lucas Eletricista oferece garantia para o serviço realizado, conforme as condições combinadas para cada atendimento. Entre em contato para esclarecer as condições referentes ao serviço solicitado.',
+      name: 'Deverson Oliveira',
+      text: 'Resolveu meu problema indico a todos.',
+      date: 'Há 13 semanas',
     },
   ]
 
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
-
-  const faqId = useId()
-  const carouselRef = useRef<HTMLDivElement>(null)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex((currentIndex) =>
-      currentIndex === index ? null : index
-    )
-  }
+  const regularReviews = reviews.filter((review) => !review.featured)
 
   const handleScroll = () => {
     const container = carouselRef.current
@@ -97,7 +86,7 @@ const FAQ = () => {
     setActiveIndex(closestIndex)
   }
 
-  const goToFAQ = (index: number) => {
+  const goToReview = (index: number) => {
     const container = carouselRef.current
     if (!container) return
 
@@ -112,101 +101,142 @@ const FAQ = () => {
     setActiveIndex(index)
   }
 
-  const FAQItem = ({
-    faq,
-    index,
-  }: {
-    faq: (typeof faqs)[number]
-    index: number
-  }) => {
-    const isOpen = openIndex === index
-    const answerId = `${faqId}-answer-${index}`
-    const questionId = `${faqId}-question-${index}`
+  const Stars = ({ size = 17 }: { size?: number }) => (
+    <div className="flex items-center gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star
+          key={star}
+          size={size}
+          fill="#FACC15"
+          stroke="#FACC15"
+          aria-hidden="true"
+        />
+      ))}
+    </div>
+  )
 
-    return (
+  const ReviewCard = ({
+    review,
+  }: {
+    review: (typeof reviews)[number]
+  }) => (
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 ${
+        review.featured
+          ? 'border-[#FACC15]/50 bg-[#102A46] shadow-[0_10px_35px_rgba(250,204,21,0.07)]'
+          : 'border-[#1E3A5F] bg-[#102A46] hover:border-[#FACC15]/60 hover:shadow-[0_10px_30px_rgba(250,204,21,0.08)]'
+      }`}
+    >
       <div
-        className={`
-          group overflow-hidden rounded-xl
-          border transition-all duration-300
-          ${
-            isOpen
-              ? 'bg-[#102A46] border-[#FACC15]/60 shadow-[0_4px_18px_rgba(250,204,21,0.05)]'
-              : 'bg-[#102A46]/70 border-[#1E3A5F] hover:border-[#FACC15]/50'
-          }
-        `}
-      >
-        <button
-          id={questionId}
-          type="button"
-          onClick={() => toggleFAQ(index)}
-          className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left md:px-5"
-          aria-expanded={isOpen}
-          aria-controls={answerId}
-        >
-          <span
-            className={`text-[13px] font-semibold leading-snug transition-colors md:text-sm ${
-              isOpen
-                ? 'text-[#FACC15]'
-                : 'text-white group-hover:text-[#FACC15]'
-            }`}
-          >
-            {faq.question}
+        aria-hidden="true"
+        className={`absolute left-0 top-0 h-[2px] w-full bg-gradient-to-r from-transparent via-[#FACC15] to-transparent ${
+          review.featured
+            ? 'opacity-100'
+            : 'opacity-0 transition-opacity duration-300 group-hover:opacity-100'
+        }`}
+      />
+
+      {review.featured && (
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#FACC15]">
+            <MessageSquare size={15} aria-hidden="true" />
+            Depoimento em destaque
           </span>
 
-          <ChevronDown
-            size={18}
-            aria-hidden="true"
-            className={`flex-shrink-0 text-[#FACC15] transition-transform duration-300 ${
-              isOpen ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
-
-        <div
-          id={answerId}
-          role="region"
-          aria-labelledby={questionId}
-          hidden={!isOpen}
-          className="px-4 pb-4 md:px-5"
-        >
-          <div className="border-t border-[#1E3A5F] pt-3">
-            <p className="text-[13px] leading-relaxed text-[#CBD5E1]">
-              {faq.answer}
-            </p>
-          </div>
+          <span className="text-[10px] text-[#94A3B8]">
+            Google
+          </span>
         </div>
+      )}
+
+      <Stars size={17} />
+
+      <MessageSquare
+        size={21}
+        className="mb-3 mt-4 text-[#FACC15]/70"
+        aria-hidden="true"
+      />
+
+      <p className="flex-1 text-sm leading-relaxed text-[#CBD5E1]">
+        {review.text || 'Avaliação de 5 estrelas, sem comentário escrito.'}
+      </p>
+
+      <div className="mt-5 border-t border-[#1E3A5F] pt-4">
+        <p className="text-sm font-semibold text-white">
+          {review.name}
+        </p>
+
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-[#94A3B8]">
+            {review.date}
+          </span>
+
+          {!review.featured && (
+            <span className="text-xs font-medium text-[#FACC15]">
+              Google
+            </span>
+          )}
+        </div>
+
+        {review.featured && review.responseTime && (
+          <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#1E3A5F] bg-[#071426] px-3 py-2">
+            <Clock
+              size={15}
+              className="text-[#FACC15]"
+              aria-hidden="true"
+            />
+
+            <span className="text-xs text-[#CBD5E1]">
+              Tempo de resposta: {review.responseTime}
+            </span>
+          </div>
+        )}
       </div>
-    )
-  }
+    </article>
+  )
 
   return (
     <section
-      id="faq"
-      className="relative overflow-hidden bg-[#071426] py-10 md:py-14"
+      id="avaliacoes"
+      className="relative overflow-hidden bg-[#071426] py-14 md:py-20"
     >
-      {/* Brilho decorativo */}
+      {/* Elementos decorativos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-10 h-64 w-64 rounded-full bg-[#1E3A5F]/20 blur-3xl"
+        className="pointer-events-none absolute left-0 top-10 h-72 w-72 rounded-full bg-[#FACC15]/[0.03] blur-3xl"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[#1E3A5F]/30 blur-3xl"
       />
 
       <div className="container relative z-10 mx-auto px-4">
 
         {/* Cabeçalho */}
-        <div className="mx-auto mb-7 max-w-3xl text-center md:mb-9">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1E3A5F] bg-[#102A46] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#FACC15]">
-            <HelpCircle size={14} aria-hidden="true" />
-            Dúvidas frequentes
+        <div className="mx-auto mb-9 max-w-3xl text-center md:mb-12">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#1E3A5F] bg-[#102A46] px-4 py-2 text-[10px] font-semibold uppercase tracking-widest text-[#FACC15] md:text-xs">
+            <MapPin size={15} aria-hidden="true" />
+            Avaliações no Google
           </div>
 
-          <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">
-            Perguntas Frequentes sobre Serviços de Eletricista
+          <h2 className="mb-4 text-2xl font-bold text-white md:text-4xl">
+            Avaliações da Jean Lucas Eletricista no Google
           </h2>
 
-          <p className="text-sm leading-relaxed text-[#CBD5E1] md:text-base">
-            Tire suas dúvidas sobre instalações, manutenção e reparos
-            elétricos residenciais em São José dos Campos.
+          <p className="text-sm leading-relaxed text-[#CBD5E1] md:text-lg">
+            A opinião dos clientes é importante. Confira experiências
+            compartilhadas por pessoas que já contrataram nossos serviços
+            em São José dos Campos.
           </p>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Stars size={19} />
+
+            <span className="text-sm font-semibold text-white">
+              8 avaliações de 5 estrelas enviadas
+            </span>
+          </div>
         </div>
 
         {/* CARROSSEL MOBILE */}
@@ -214,38 +244,26 @@ const FAQ = () => {
           <div
             ref={carouselRef}
             onScroll={handleScroll}
-            className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {faqs.map((faq, index) => (
+            {reviews.map((review) => (
               <div
-                key={faq.question}
+                key={review.name}
                 className="w-[84vw] max-w-[350px] shrink-0 snap-center"
               >
-                <div className="flex min-h-[190px] flex-col justify-between rounded-xl border border-[#1E3A5F] bg-[#102A46]/70 p-4 transition-all duration-300">
-                  <div>
-                    <span className="mb-3 inline-flex rounded-md border border-[#1E3A5F] bg-[#071426] px-2 py-1 text-[10px] font-bold tracking-wider text-[#FACC15]">
-                      PERGUNTA {String(index + 1).padStart(2, '0')}
-                    </span>
-
-                    <FAQItem faq={faq} index={index} />
-                  </div>
-
-                  <p className="mt-3 text-[10px] text-[#94A3B8]">
-                    Toque na pergunta para ver a resposta.
-                  </p>
-                </div>
+                <ReviewCard review={review} />
               </div>
             ))}
           </div>
 
           {/* Indicadores */}
-          <div className="mt-2 flex items-center justify-center gap-2">
-            {faqs.map((faq, index) => (
+          <div className="mt-3 flex items-center justify-center gap-2">
+            {reviews.map((review, index) => (
               <button
-                key={faq.question}
+                key={review.name}
                 type="button"
-                onClick={() => goToFAQ(index)}
-                aria-label={`Ver pergunta ${index + 1}`}
+                onClick={() => goToReview(index)}
+                aria-label={`Ver avaliação ${index + 1}`}
                 aria-current={activeIndex === index ? 'true' : undefined}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   activeIndex === index
@@ -258,26 +276,98 @@ const FAQ = () => {
 
           <div className="mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold tracking-widest text-[#94A3B8]">
             <ArrowLeftRight size={14} className="text-[#FACC15]" />
-            DESLIZE PARA VER TODAS AS PERGUNTAS
+            DESLIZE PARA VER AS AVALIAÇÕES
           </div>
         </div>
 
-        {/* DESKTOP: LISTA ORIGINAL */}
-        <div className="mx-auto hidden max-w-3xl space-y-2 md:block">
-          {faqs.map((faq, index) => (
-            <FAQItem key={faq.question} faq={faq} index={index} />
+        {/* DESKTOP: DEPOIMENTO EM DESTAQUE */}
+        <div className="hidden md:block">
+          {reviews
+            .filter((review) => review.featured)
+            .map((review) => (
+              <article
+                key={review.name}
+                className="relative mx-auto mb-8 max-w-4xl overflow-hidden rounded-2xl border border-[#FACC15]/50 bg-[#102A46] p-8 shadow-[0_10px_40px_rgba(250,204,21,0.07)] lg:p-10"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 h-[3px] w-full bg-gradient-to-r from-transparent via-[#FACC15] to-transparent"
+                />
+
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FACC15]">
+                    <MessageSquare size={17} aria-hidden="true" />
+                    Depoimento em destaque
+                  </span>
+
+                  <span className="text-xs text-[#94A3B8]">
+                    Avaliação no Google
+                  </span>
+                </div>
+
+                <Stars size={19} />
+
+                <p className="mb-7 mt-5 text-base leading-relaxed text-white lg:text-lg">
+                  “{review.text}”
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1E3A5F] pt-5">
+                  <div>
+                    <p className="font-bold text-white">
+                      {review.name}
+                    </p>
+
+                    <p className="mt-1 text-xs text-[#94A3B8]">
+                      {review.date}
+                    </p>
+                  </div>
+
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-[#1E3A5F] bg-[#071426] px-3 py-2">
+                    <Clock
+                      size={16}
+                      className="text-[#FACC15]"
+                      aria-hidden="true"
+                    />
+
+                    <span className="text-xs text-[#CBD5E1]">
+                      Tempo de resposta: {review.responseTime}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+        </div>
+
+        {/* DESKTOP: DEMAIS AVALIAÇÕES */}
+        <div className="hidden gap-5 sm:grid-cols-2 md:grid lg:grid-cols-4">
+          {regularReviews.map((review) => (
+            <ReviewCard key={review.name} review={review} />
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="mt-7 text-center md:mt-9">
-          <p className="mb-3 text-xs text-[#CBD5E1]">
-            Ainda tem dúvidas? Entre em contato.
+        {/* Link para o Google */}
+        <div className="mt-9 text-center md:mt-12">
+          <a
+            href="https://share.google/slNMDMZYIq0BFv93d"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver avaliações da Jean Lucas Eletricista no Google (abre em nova aba)"
+            className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#FACC15] px-6 py-3.5 text-sm font-bold text-[#071426] transition-all duration-300 hover:-translate-y-1 hover:bg-[#EAB308] hover:shadow-[0_8px_25px_rgba(250,204,21,0.20)] md:px-7 md:py-4"
+          >
+            Ver todas as avaliações no Google
+            <ExternalLink size={18} aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* CTA WhatsApp */}
+        <div className="mt-10 border-t border-[#1E3A5F] pt-8 text-center md:mt-14 md:pt-10">
+          <p className="mb-5 text-sm text-[#CBD5E1]">
+            Precisa de instalações, manutenção ou reparos elétricos?
           </p>
 
           <WhatsAppButton
             variant="cta"
-            text="Falar com o eletricista"
+            text="Solicitar orçamento pelo WhatsApp"
           />
         </div>
 
@@ -286,4 +376,4 @@ const FAQ = () => {
   )
 }
 
-export default FAQ
+export default Testimonials
